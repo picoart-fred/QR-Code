@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一个简洁、安全、在浏览器本地运行的二维码生成器。"
+    />
+    <title>墨码 · 二维码生成器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="墨码首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>墨码</span>
+      </a>
+      <div class="privacy-note">
+        <span class="privacy-dot"></span>
+        本地生成 · 内容不上传
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">QR CODE STUDIO</p>
+        <h1>把信息，变成一个<span>好看的方块</span></h1>
+        <p class="hero-copy">输入内容，自定义样式，立即生成可下载的高清二维码。</p>
+      </section>
+
+      <section class="workspace">
+        <div class="editor card">
+          <div class="section-heading">
+            <div>
+              <span class="step">01</span>
+              <h2>选择内容</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">重置</button>
+          </div>
+
+          <div class="type-tabs" role="tablist" aria-label="二维码内容类型">
+            <button class="type-tab active" data-type="text" type="button">
+              <span>↗</span>网址 / 文本
+            </button>
+            <button class="type-tab" data-type="wifi" type="button">
+              <span>⌁</span>Wi-Fi
+            </button>
+            <button class="type-tab" data-type="email" type="button">
+              <span>✉</span>邮件
+            </button>
+          </div>
+
+          <div class="form-panel active" data-panel="text">
+            <label for="contentInput">输入网址或文本</label>
+            <textarea
+              id="contentInput"
+              rows="5"
+              placeholder="https://example.com"
+              maxlength="1200"
+            >https://example.com</textarea>
+            <div class="field-meta">
+              <span>支持链接、文字、电话号码等</span>
+              <span><b id="charCount">19</b> / 1200</span>
+            </div>
+          </div>
+
+          <div class="form-panel" data-panel="wifi">
+            <label for="wifiName">网络名称</label>
+            <input id="wifiName" type="text" placeholder="Wi-Fi 名称" />
+            <div class="field-row">
+              <div>
+                <label for="wifiPassword">密码</label>
+                <input id="wifiPassword" type="text" placeholder="Wi-Fi 密码" />
+              </div>
+              <div>
+                <label for="wifiSecurity">加密方式</label>
+                <select id="wifiSecurity">
+                  <option value="WPA">WPA / WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">无密码</option>
+                </select>
+              </div>
+            </div>
+            <label class="check-row">
+              <input id="wifiHidden" type="checkbox" />
+              <span>这是隐藏网络</span>
+            </label>
+          </div>
+
+          <div class="form-panel" data-panel="email">
+            <label for="emailAddress">收件人</label>
+            <input id="emailAddress" type="email" placeholder="hello@example.com" />
+            <label for="emailSubject">主题</label>
+            <input id="emailSubject" type="text" placeholder="邮件主题" />
+            <label for="emailBody">正文</label>
+            <textarea id="emailBody" rows="3" placeholder="邮件内容"></textarea>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-heading compact">
+            <div>
+              <span class="step">02</span>
+              <h2>调整样式</h2>
+            </div>
+          </div>
+
+          <div class="style-grid">
+            <div class="control-group">
+              <label for="foregroundColor">二维码颜色</label>
+              <div class="color-control">
+                <input id="foregroundColor" type="color" value="#17211b" />
+                <input id="foregroundHex" type="text" value="#17211B" maxlength="7" />
+              </div>
+            </div>
+            <div class="control-group">
+              <label for="backgroundColor">背景颜色</label>
+              <div class="color-control">
+                <input id="backgroundColor" type="color" value="#ffffff" />
+                <input id="backgroundHex" type="text" value="#FFFFFF" maxlength="7" />
+              </div>
+            </div>
+            <div class="control-group">
+              <label for="sizeSelect">图片尺寸</label>
+              <select id="sizeSelect">
+                <option value="600">600 × 600 px</option>
+                <option value="1000" selected>1000 × 1000 px</option>
+                <option value="1600">1600 × 1600 px</option>
+                <option value="2400">2400 × 2400 px</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="errorLevel">容错等级</label>
+              <select id="errorLevel">
+                <option value="L">低 · 7%</option>
+                <option value="M" selected>中 · 15%</option>
+                <option value="Q">高 · 25%</option>
+                <option value="H">最高 · 30%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="logo-control">
+            <div>
+              <label for="logoInput">中心 Logo</label>
+              <p>建议使用正方形 PNG，开启后将自动提高容错。</p>
+            </div>
+            <label class="upload-button" for="logoInput">
+              <span>＋</span><span id="logoLabel">选择图片</span>
+            </label>
+            <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            <button id="removeLogo" class="remove-logo" type="button" hidden>移除</button>
+          </div>
+        </div>
+
+        <aside class="preview card">
+          <div class="preview-topline">
+            <div>
+              <span class="step">03</span>
+              <h2>预览与下载</h2>
+            </div>
+            <span class="status"><i></i>实时更新</span>
+          </div>
+
+          <div class="qr-stage">
+            <canvas id="qrCanvas" width="1000" height="1000" aria-label="二维码预览"></canvas>
+            <div class="empty-state" id="emptyState" hidden>
+              <span>⌁</span>
+              <p>输入内容后生成二维码</p>
+            </div>
+          </div>
+
+          <p class="scan-tip"><span>⌗</span> 下载前，建议先用手机扫码测试</p>
+
+          <div class="download-actions">
+            <button class="primary-button" id="downloadPng" type="button">
+              <span>↓</span>
+              <span><b>下载 PNG</b><small>适合分享和打印</small></span>
+            </button>
+            <button class="secondary-button" id="downloadSvg" type="button">
+              <span>◇</span>
+              <span><b>下载 SVG</b><small>无限放大不失真</small></span>
+            </button>
+          </div>
+
+          <div class="preview-details">
+            <span>当前规格</span>
+            <b id="currentSpecs">1000 × 1000 px · 中容错</b>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>简单、快速、保护隐私。</p>
+      <p>墨码 QR Studio</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
